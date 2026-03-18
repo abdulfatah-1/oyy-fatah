@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ucapan Idul Fitri - Fatta</title>
+    <style>
+        /* Gaya Dasar & Tema Ceria */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #63e0d5, #1a4c03);
+            color: #2d3436;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            transition: all 0.5s ease;
+        }
+
+        /* Seksi Input Nama */
+        #inputSection h1 {
+            color: #2d6a4f;
+            font-size: 1.5rem;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            margin: 20px 0;
+            border: 2px solid #215508;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        button {
+            background-color: #56ab2f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #458e26;
+        }
+
+        /* Seksi Ucapan (Tersembunyi di awal) */
+        #wishSection {
+            display: none;
+        }
+
+        .highlight {
+            color: #d90429;
+            font-weight: bold;
+        }
+
+        .message-box {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+
+        /* Animasi Sederhana */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div id="inputSection">
+            <h2>Selamat Datang di Web milik</h2>
+            <h1 style="color: #56ab2f;">Muhammad Abdul Fatah</h1>
+            <p>Halo! Sebelum lanjut, boleh tahu nama kamu?</p>
+            <input type="text" id="userName" placeholder="Masukkan nama kamu di sini..." autocomplete="off">
+            <br>
+            <button onclick="tampilkanUcapan()">Buka Pesan ✨</button>
+        </div>
+
+        <div id="wishSection" class="fade-in">
+            <h2>Selamat Hari Raya! 🌙✨</h2>
+            <div class="message-box">
+                <p>Hallo <span id="displayName" class="highlight"></span>, saya <strong>Fatahh</strong>...</p>
+                <p>Saya cuma mau bilang selamat Hari Raya Idul Fitri! Mohon maaf lahir dan batin ya kalau selama di kampus atau pas lagi nongkrong saya pernah buat salah, sengaja maupun nggak sengaja.</p>
+                
+                <p id="extraMessage">Semoga lebaran kali ini membawa berkah buat kita semua. Tetap semangat kuliahnya, jangan sampai 'minal aidin wal faizin' tapi tugas masih numpuk di VS Code! 😂 Semangat terus ya!</p>
+            </div>
+            <br>
+            <small>Dibuat dengan ✨ oleh Fatta</small>
+        </div>
+    </div>
+
+    <script>
+        function tampilkanUcapan() {
+            const nama = document.getElementById('userName').value;
+            if (nama.trim() === "") {
+                alert("Eh, namanya diisi dulu ya biar lebih akrab!");
+                return;
+            }
+
+            // Ganti tampilan
+            document.getElementById('inputSection').style.display = 'none';
+            document.getElementById('wishSection').style.display = 'block';
+            
+            // Masukkan nama ke ucapan
+            document.getElementById('displayName').innerText = nama;
+        }
+    </script>
+</body>
+</html>
